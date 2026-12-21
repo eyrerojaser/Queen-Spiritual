@@ -68,3 +68,13 @@ export async function salaDeEncuentro(e) {
   await st().setJSON(`s/${s.id}`, s);
   return s;
 }
+// Sala de grupo de una clase en vivo (una por clase).
+export async function salaDeClase(c) {
+  const id = "cls-" + crypto.createHash("sha1").update(String(c.id)).digest("hex").slice(0, 16);
+  let s = await st().get(`s/${id}`, { type: "json" });
+  const datos = { nombre: c.titulo || "Clase en vivo", servicio: "Clase en vivo", fecha: c.fecha, hora: c.hora, duracion: c.duracion || 90, max: Math.min(200, (c.cupo || 20) + 3) };
+  if (!s) s = { id, llave: nuevaLlave(), tipo: "grupo", clase: c.id, apellido: "", email: "", telefono: "", ficha: "", notas: "", creada: deps.ahora().toISOString(), ...datos };
+  else if (s.fecha !== c.fecha || s.hora !== c.hora || s.nombre !== datos.nombre || s.max !== datos.max) { if (s.room && (s.fecha !== c.fecha || s.max !== datos.max)) { await borrarSalaDaily(s); s.room = ""; s.url = ""; s.exp = 0; } Object.assign(s, datos); delete s.terminada; }
+  await st().setJSON(`s/${s.id}`, s);
+  return s;
+}

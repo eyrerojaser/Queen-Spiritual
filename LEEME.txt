@@ -292,3 +292,12 @@ reservas, fichas de clientas, reseñas, tienda, Comunidad, textos, fotos y el po
 
 Lo único que se puede perder es lo que se pega a mano dentro de los archivos en GitHub.
 Por eso: pop-ups, promociones y anuncios van siempre en el panel, nunca pegados en el código.
+
+────────────────────────────────────────
+CLASES EN VIVO
+────────────────────────────────────────
+Panel → Comunidad → Clases en vivo. Creas la clase (fecha, hora, precio, lugares, materiales).
+Página pública: /clases.html (o el enlace de cada clase con "Copiar enlace").
+La persona se inscribe y paga con tarjeta; le llega por correo su enlace personal a la sala.
+Recordatorios automáticos: un día antes y una hora antes. La sala abre 30 minutos antes.
+Tú entras desde la clase → "Entrar a la sala" (con temporizador y notas).

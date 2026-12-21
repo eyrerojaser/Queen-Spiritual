@@ -26,7 +26,7 @@ export function leerLocal(rel) {
 // Solo los lee el panel y el servidor (nunca la página pública).
 export const CONTENIDO_PRIVADO = ["cupones"];
 const VACIO_PRIVADO = { cupones: { cupones: [] } };
-export const NOMBRES_CONTENIDO = ["negocio", "arreglos", "lecturas", "horario", "tienda", "tienda-ajustes", "resenas", "solicitudes", "politicas", "flores", "comunidad", "eventos"];
+export const NOMBRES_CONTENIDO = ["clases", "negocio", "arreglos", "lecturas", "horario", "tienda", "tienda-ajustes", "resenas", "solicitudes", "politicas", "flores", "comunidad", "eventos"];
 const esPdfSubido = (ref) => /^pdf\/[0-9a-f-]{36}$/.test(String(ref || ""));
 const esPdfLocal = (ref) => /^private\/pdfs\/[^/]+\.pdf$/i.test(String(ref || "").replace(/^\/+/, ""));
 

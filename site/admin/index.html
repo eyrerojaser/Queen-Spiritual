@@ -725,14 +725,14 @@ const CATS = [
   { id: "agenda", nombre: "Agenda", ico: "cal", desc: "Citas, sala privada y fichas de tus clientas", tiles: [["reservas", "cal", "Reservas", "Tus próximas lecturas"], ["salas", "video", "Private Reading Room", "Tus lecturas por videollamada privada"], ["fichas", "users", "Fichas de clientes", "Notas y control de cada clienta"], ["calendario", "clock", "Mi calendario", "Días y horas disponibles"]] },
   { id: "pedidos", nombre: "Pedidos", ico: "bouquet", desc: "Arreglos, solicitudes y entregas", tiles: [["encargos", "bouquet", "Arreglos personalizados", "Pedidos con depósito y saldo"], ["solicitudes", "clip", "Solicitudes", "Arreglos y consultas que te piden"], ["pedidos", "inbox", "Pedidos", "Productos por entregar"]] },
   { id: "ventas", nombre: "Ventas", ico: "bag", desc: "Queen Shop, cupones y suscripciones", tiles: [["tienda", "bag", "Queen Shop", "Tus productos"], ["cupones", "tag", "Cupones", "Descuentos para tus clientas"], ["suscripciones", "cards", "Suscripción de lecturas", "Lectura mensual y suscriptoras"], ["categorias", "tag", "Categorías y envíos", "Tus categorías, envíos y recoger"]] },
-  { id: "comunidad-c", nombre: "Comunidad", ico: "users", desc: "Publicaciones, miembros y encuentros", tiles: [["publicaciones", "play", "Publicaciones", "Videos, fotos y enseñanzas"], ["interaccion", "chat", "Comentarios y preguntas", "Lo que te escriben tus miembros"], ["conversaciones", "chat", "Conversaciones", "Lo que comparten tus miembros"], ["encuentros", "video", "Encuentros en vivo", "Cada 15 días, en tu sala o por Zoom"], ["miembros", "users", "Miembros", "Quiénes se registraron"], ["comunidad", "doc", "Página de la comunidad", "Registro, normas y bienvenida"]] },
+  { id: "comunidad-c", nombre: "Comunidad", ico: "users", desc: "Publicaciones, miembros y encuentros", tiles: [["clases", "video", "Clases en vivo", "Inscripción con pago y sala"], ["publicaciones", "play", "Publicaciones", "Videos, fotos y enseñanzas"], ["interaccion", "chat", "Comentarios y preguntas", "Lo que te escriben tus miembros"], ["conversaciones", "chat", "Conversaciones", "Lo que comparten tus miembros"], ["encuentros", "video", "Encuentros en vivo", "Cada 15 días, en tu sala o por Zoom"], ["miembros", "users", "Miembros", "Quiénes se registraron"], ["comunidad", "doc", "Página de la comunidad", "Registro, normas y bienvenida"]] },
   { id: "pagina", nombre: "Mi página", ico: "store", desc: "Lo que ven tus clientes en tu página", tiles: [["lecturas", "cards", "Lecturas", "Precio y descripción"], ["consejera", "heart", "Consejera", "Tu sección de consejos"], ["arreglos", "flower", "Arreglos y mesas", "Fotos, celebraciones y precios"], ["eventos", "star", "Eventos realizados", "Tu portafolio de fotos"], ["flores", "flower", "Flores", "Galería para personalizar arreglos"], ["resenas", "star", "Reseñas", "Lo que dicen tus clientes"], ["negocio", "store", "Negocio y contacto", "Nombre, portada, WhatsApp y redes"], ["politicas", "doc", "Políticas", "Cancelaciones, envíos y privacidad"]] },
   { id: "numeros", nombre: "Números", ico: "chart", desc: "Visitas y ventas", tiles: [["estadisticas", "chart", "Estadísticas", "Visitas, Queen Shop, miembros y ventas"]] },
   { id: "cuenta", nombre: "Cuenta", ico: "key", desc: "Contraseña y correos", tiles: [["clave", "key", "Contraseña", "Cambiar tu contraseña"], ["correos", "inbox", "Correos", "Probar que tu página manda correos"]] },
 ];
 const SECCIONES = CATS.map(c => [c.nombre, c.tiles]);
 const CAT_DE = Object.fromEntries(CATS.flatMap(c => c.tiles.map(t => [t[0], c])));
-CAT_DE.sala = CAT_DE.salas; CAT_DE.ficha = CAT_DE.fichas;
+CAT_DE.sala = CAT_DE.salas; CAT_DE.ficha = CAT_DE.fichas; CAT_DE.clase = CAT_DE.clases;
 async function datosPanel() {
   const [res, hor, tie, arr, sol, enc, lec] = await Promise.all([api("/api/reservas"), leer("horario"), leer("tienda"), leer("arreglos"), api("/api/panel/solicitudes"), api("/api/panel/encargos"), leer("lecturas")]);
   const rvp = await api("/api/panel/resenas").catch(() => ({ pendientes: [] }));
@@ -1027,6 +1027,7 @@ async function vistaLista(cfg) {
           h("div", { class: "nm" }, r.titulo), r.sub ? h("div", { class: "ds" }, r.sub) : null,
           h("div", null, oculto ? h("span", { class: "pill off" }, "Oculto") : null, (r.pills || []).map(([t, c]) => h("span", { class: "pill " + (c || "") }, t)))),
         h("div", { class: "ia" },
+          cfg.acciones ? cfg.acciones(it) : null,
           cfg.botonEditar ? h("button", { class: "btn btn-line btn-sm", type: "button", style: "white-space:nowrap", onclick: () => abrir(i) }, "✏️ Editar") : null,
           cfg.botonEditar ? h("button", { class: "btn btn-line btn-sm", type: "button", style: "white-space:nowrap", onclick: async () => { if (!confirm(`¿Borrar ${cfg.singular} “${r.titulo}”? Ya no va a funcionar.`)) return; const copia = clon(doc); copia[cfg.clave].splice(i, 1); try { doc = await guardar(cfg.n, copia); } catch (e) { fallo(e); } pintar(); } }, "🗑️ Borrar") : null,
           "visible" in it || cfg.visible ? h("button", { class: "ib", type: "button", title: oculto ? "Mostrar en la página" : "Ocultar de la página", "aria-label": oculto ? "Mostrar en la página" : "Ocultar de la página", html: oculto ? ICON.eyeoff : ICON.eye, onclick: async () => { const copia = clon(doc); copia[cfg.clave][i].visible = oculto; try { doc = await guardar(cfg.n, copia); } catch (e) { fallo(e); } pintar(); } }) : null,
@@ -1592,6 +1593,64 @@ async function vistaForm({ n, titulo, lead, secciones, preparar = d => d, armar 
     b.disabled = false; b.textContent = "Guardar cambios";
   };
   marco(...cabeza(titulo, lead), fs.map(({ t, sub, fm }) => h("div", { class: "card" }, h("h2", null, t), sub ? h("p", { class: "sub" }, sub) : null, fm.nodo)), h("div", { class: "save-bar" }, b));
+}
+
+/* ═════════ Clases en vivo ═════════ */
+const fechaBonita = f => { if (!f) return ""; const d = new Date(f + "T12:00"); return d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }); };
+const horaBonita = x => { if (!x) return ""; let [H, M] = x.split(":").map(Number); const ap = H < 12 ? "am" : "pm"; return `${H % 12 || 12}:${String(M).padStart(2, "0")} ${ap}`; };
+const enlaceInscripcion = c => `${location.origin}/clases.html?c=${encodeURIComponent(c.id)}`;
+const copiarTexto = async (txt, msg) => { try { await navigator.clipboard.writeText(txt); toast(msg); } catch (e) { prompt("Copia este enlace:", txt); } };
+const clases = () => vistaLista({
+  n: "clases", clave: "lista", titulo: "Clases en vivo", singular: "clase", lead: "Tus clases por videollamada en tu propia sala. La persona se inscribe, paga y le llega su enlace personal; un día antes y una hora antes le llega un recordatorio.",
+  intro: "Texto de la página de clases",
+  nuevo: () => ({ titulo: "", descripcion: "", materiales: "", foto: "", fecha: "", hora: "19:00", duracion: 90, precio: 100, cupo: 20, visible: true }),
+  requeridos: [["titulo", "Escribe el nombre de la clase."], ["fecha", "Elige la fecha de la clase."], ["precio", "Escribe el precio."]],
+  campos: [
+    { k: "titulo", t: "text", label: "Nombre de la clase", ph: "Arreglo floral para Eleguá" },
+    { k: "foto", t: "foto", label: "Foto de la clase" },
+    { k: "fecha", t: "date", label: "Fecha" },
+    { k: "hora", t: "time", label: "Hora (la tuya)", hint: "Cada persona la ve en su propia hora." },
+    { k: "duracion", t: "num", label: "Duración (minutos)" },
+    { k: "precio", t: "money", label: "Precio por persona" },
+    { k: "cupo", t: "num", label: "Lugares disponibles", hint: "Máximo 50 personas." },
+    { k: "descripcion", t: "area", label: "Qué van a aprender", rows: 5 },
+    { k: "materiales", t: "area", label: "Lo que deben tener listo (opcional)", rows: 4, ph: "Flores, oasis, cinta…", hint: "Sale en la página y en el correo de inscripción." },
+    { k: "visible", t: "bool", label: "Mostrar en la página" },
+  ],
+  resumen: c => ({ titulo: c.titulo, foto: c.foto, sub: [c.fecha ? `${fechaBonita(c.fecha)}, ${horaBonita(c.hora || "19:00")}` : "", dinero(c.precio), `${c.cupo} lugares`].filter(Boolean).join(" · ") }),
+  acciones: c => c.id ? [
+    h("button", { class: "btn btn-solid btn-sm", type: "button", style: "white-space:nowrap", onclick: () => { location.hash = `#/clase/${encodeURIComponent(c.id)}`; } }, "👥 Inscritas"),
+    h("button", { class: "btn btn-line btn-sm", type: "button", style: "white-space:nowrap", onclick: () => copiarTexto(enlaceInscripcion(c), "Enlace copiado ✓ Mándalo a quien te pregunte") }, "🔗 Copiar enlace"),
+  ] : null,
+  vacio: "Todavía no tienes clases. Toca “+ Agregar clase”.",
+  pie: () => h("p", { class: "muted", style: "margin-top:18px" }, "Tu página de clases: ", h("a", { href: "/clases.html", target: "_blank" }, location.origin + "/clases.html")),
+});
+
+async function claseDetalle(id) {
+  cargando();
+  const d = await api(`/api/panel/clases?c=${encodeURIComponent(id)}`), c = d.clase;
+  const enl = d.enlace, lista = d.inscritas;
+  const total = lista.reduce((a, i) => a + (Number(i.pagado) || 0), 0);
+  const bEntrar = h("button", { class: "btn btn-solid", type: "button", onclick: async () => { bEntrar.disabled = true; try { const r = await api(`/api/panel/clases?c=${encodeURIComponent(id)}&entrar=1`); location.hash = `#/sala/${encodeURIComponent(r.sala.id)}`; } catch (e) { fallo(e); bEntrar.disabled = false; } } }, "🎥 Entrar a la sala");
+  const bRec = h("button", { class: "btn btn-line", type: "button", onclick: async () => { if (!confirm(`¿Mandar un recordatorio con su enlace a las ${lista.length} inscritas?`)) return; bRec.disabled = true; try { const r = await api("/api/panel/clases", { method: "POST", body: { c: id, accion: "recordar" } }); toast(`Recordatorio enviado a ${r.enviados} de ${r.total} ✓`); } catch (e) { fallo(e); } bRec.disabled = false; } }, "✉️ Recordar a todas");
+  const filas = lista.length ? h("div", { class: "items" }, lista.map(i => h("div", { class: "item" },
+    h("div", { class: "th" }, s(i.nombre)[0] || "•"),
+    h("div", { class: "open", style: "cursor:default" }, h("div", { class: "nm" }, i.nombre), h("div", { class: "ds" }, [i.email, i.telefono].filter(Boolean).join(" · ")), h("div", null, h("span", { class: "pill" }, `Pagó ${dinero(i.pagado)}`))),
+    h("div", { class: "ia" },
+      h("button", { class: "btn btn-line btn-sm", type: "button", style: "white-space:nowrap", onclick: () => copiarTexto(i.enlace, "Enlace personal copiado ✓") }, "🔗 Su enlace"),
+      h("button", { class: "btn btn-line btn-sm", type: "button", style: "white-space:nowrap", onclick: async ev => { const b = ev.currentTarget; b.disabled = true; try { await api("/api/panel/clases", { method: "POST", body: { c: id, accion: "reenviar", token: i.token } }); toast("Correo reenviado ✓"); } catch (e) { fallo(e); } b.disabled = false; } }, "✉️ Reenviar")))))
+    : h("div", { class: "empty" }, "Todavía no hay inscritas. Comparte el enlace de inscripción.");
+  marco(...cabeza(c.titulo, `${fechaBonita(c.fecha)}, ${horaBonita(c.hora)} · ${c.duracion} min · ${dinero(c.precio)} por persona`),
+    h("div", { class: "card" },
+      h("div", { class: "kpis", style: "display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px" },
+        h("div", null, h("b", { style: "font-size:1.6rem;display:block" }, `${lista.length} / ${c.cupo}`), h("span", { class: "muted" }, "inscritas")),
+        h("div", null, h("b", { style: "font-size:1.6rem;display:block" }, dinero(total)), h("span", { class: "muted" }, "cobrado"))),
+      h("div", { class: "fld" }, h("label", null, "Enlace para inscribirse"), h("input", { type: "text", readonly: true, value: enl, onclick: e => e.target.select() })),
+      h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-top:12px" },
+        h("button", { class: "btn btn-line", type: "button", onclick: () => copiarTexto(enl, "Enlace copiado ✓ Pégalo en Facebook o mándalo por WhatsApp") }, "🔗 Copiar enlace"),
+        bEntrar, lista.length ? bRec : null),
+      h("p", { class: "muted", style: "margin:12px 0 0" }, d.estado === "proximo" ? "La sala se abre 30 minutos antes de la clase. Tú puedes entrar antes para preparar tu cámara." : d.estado === "envivo" ? "🔴 La sala está abierta ahora." : "Esta clase ya pasó.")),
+    h("h2", { style: "margin:22px 0 10px" }, "Inscritas"), filas);
 }
 
 // Consejera espiritual: la sección de tu página de inicio. El botón lleva a reservar el servicio que elijas (lo creas en Lecturas).
@@ -2519,13 +2578,13 @@ const eventos = () => vistaLista({
 });
 
 /* ═════════ Rutas ═════════ */
-const RUTAS = { consejera, c: categoria, salas, sala: salaPrivada, fichas, ficha, cupones, suscripciones, eventos, correos, conversaciones: conversacionesPanel, "": inicio, encargos, flores, politicas, solicitudes, reservas, pedidos, calendario, lecturas, arreglos, tienda, categorias, resenas, negocio, clave, estadisticas, publicaciones, interaccion, encuentros, miembros, comunidad };
+const RUTAS = { clases, clase: claseDetalle, consejera, c: categoria, salas, sala: salaPrivada, fichas, ficha, cupones, suscripciones, eventos, correos, conversaciones: conversacionesPanel, "": inicio, encargos, flores, politicas, solicitudes, reservas, pedidos, calendario, lecturas, arreglos, tienda, categorias, resenas, negocio, clave, estadisticas, publicaciones, interaccion, encuentros, miembros, comunidad };
 async function ruta() {
   if (dlg.open) dlg.close();
   const r = (location.hash.replace(/^#\/?/, "") || "").split("?")[0];
   if (LIMPIAR_SALA) { const l = LIMPIAR_SALA; LIMPIAR_SALA = null; l(); }
   const [base, ...resto] = r.split("/");
-  try { if (resto.length && ["sala", "ficha", "c"].includes(base)) await RUTAS[base](decodeURIComponent(resto.join("/"))); else await (RUTAS[r] || inicio)(); }
+  try { if (resto.length && ["sala", "ficha", "c", "clase"].includes(base)) await RUTAS[base](decodeURIComponent(resto.join("/"))); else await (RUTAS[r] || inicio)(); }
   catch (e) { if (!(e instanceof Salir)) marco(...cabeza("Algo salió mal"), h("p", { class: "note err" }, e.message), h("button", { class: "btn btn-solid", type: "button", onclick: ruta }, "Intentar de nuevo")); }
 }
 window.addEventListener("hashchange", ruta);

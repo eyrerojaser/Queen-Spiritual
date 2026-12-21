@@ -340,6 +340,7 @@ dialog::backdrop{background:rgba(14,19,38,.6)}
   </div>
     <nav class="cats-bar" aria-label="Secciones"><div class="wrap cats-in">
     <a href="/lecturas.html">Lecturas</a>
+    <a href="/clases.html" class="nav-clases" hidden>Clases</a>
     <a href="#consejera" hidden>Consejería</a>
     <a href="/tienda.html">Queen Shop</a>
     <a href="#arreglos">Arreglos</a>
@@ -350,6 +351,7 @@ dialog::backdrop{background:rgba(14,19,38,.6)}
     </div></nav>
   <nav class="menu-m" id="menuM" aria-label="Menú" hidden>
     <a href="/lecturas.html">Lecturas de cartas</a>
+    <a href="/clases.html" class="nav-clases" hidden>Clases en vivo</a>
     <a href="/tienda.html">Queen Shop</a>
     <a href="#arreglos">Arreglos y mesas</a>
     <a href="/eventos.html">Eventos realizados</a>
@@ -795,6 +797,8 @@ Promise.all(["negocio", "arreglos", "lecturas", "tienda", "resenas", "solicitude
   if (SL && typeof SL === "object" && "activo" in SL) { SOL = SL; if (s(SL.intro)) $("#solIntro").textContent = SL.intro; if (SL.activo === false) { $("#solCta").hidden = true; } }
   const C = renderNegocio(N); renderArreglos(A); renderLecturas(L); renderTienda(P, TA); renderResenas(R, C);
   renderConsejera(L);
+  // Si tienes clases próximas, aparece "Clases" en el menú
+  leer("clases").then(C => { const hoy = new Date().toISOString().slice(0, 10); if ((C.lista || []).some(c => c.visible !== false && c.fecha >= hoy)) document.querySelectorAll(".nav-clases").forEach(a => a.hidden = false); });
   if (N.portada !== "flores") portadaLecturas(N, L);
   // Qué se ve primero debajo de la portada (lo eliges en tu panel): Queen Shop o las flores
   { const t = $("#tienda"), a = $("#arreglos"), l = $("#lecturas");

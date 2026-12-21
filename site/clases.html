@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clases en vivo · Queen Spiritual</title>
+<meta name="description" content="Clases en vivo con Queen Spiritual: aprende arreglos florales para tus orishas y más, desde tu casa por videollamada.">
+<link rel="canonical" href="https://SITIO/clases.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Queen Spiritual">
+<meta property="og:locale" content="es_US">
+<meta property="og:title" content="Clases en vivo · Queen Spiritual">
+<meta property="og:description" content="Aprende conmigo en vivo, desde tu casa.">
+<meta property="og:url" content="https://SITIO/clases.html">
+<meta property="og:image" content="https://SITIO/images/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/iconos/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+<meta name="theme-color" content="#1A2340">
+<link rel="stylesheet" href="/estilo.css">
+<style>
+[hidden]{display:none!important}
+.cabecera{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.cabecera .brand{color:var(--ink)}
+.top nav{display:flex;gap:20px;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+.top nav a[aria-current]{font-weight:600}
+.menu-btn{display:none;place-items:center;width:44px;height:44px;margin-right:-8px;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}
+.menu-btn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.menu-m{display:none}
+.menu-m:not([hidden]){display:flex;flex-direction:column;padding:6px 22px 16px;border-top:1px solid var(--line);max-height:calc(100dvh - 64px);overflow:auto;background:var(--bg)}
+.menu-m a{font-family:"Cormorant",Georgia,serif;font-size:1.5rem;font-weight:600;color:var(--ink);text-decoration:none;padding:11px 2px;border-bottom:1px solid var(--line)}
+.menu-m a:last-child{border-bottom:0}
+.menu-m a.sec{font-family:"Figtree",sans-serif;font-size:.95rem;font-weight:500;color:var(--muted)}
+.kicker{display:block;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.cab-ev{padding:36px 0 22px}
+.cab-ev h1{font-size:clamp(2.3rem,6vw,3.6rem)}
+.cab-ev p{color:var(--muted);max-width:60ch;margin:12px 0 0;font-size:1.05rem;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:20px;align-items:stretch}
+.ev{margin:0;display:flex;flex-direction:column;width:100%;padding:0;border:1px solid var(--line);background:var(--surface);border-radius:14px;overflow:hidden;cursor:zoom-in;text-align:left;font:inherit;color:inherit}
+.ev img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 40%;display:block;transition:transform .3s}
+.ev .tx{flex:1}
+@media (max-width:820px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ev b{font-size:.9rem}.ev small{font-size:.78rem}}
+.ev:hover img{transform:scale(1.02)}
+.ev .tx{display:block;padding:10px 12px 12px}
+.ev b{display:block;font-size:.98rem;line-height:1.25}
+.ev small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.vacio{background:var(--blue-soft);border-radius:16px;padding:24px;margin-bottom:30px}
+.cta-ev{background:var(--night);color:var(--night-ink);border-radius:20px;padding:26px 22px;margin:16px 0 56px;display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap}
+.cta-ev h2{font-size:clamp(1.7rem,4vw,2.2rem)}
+.cta-ev p{color:var(--night-muted);margin:6px 0 0}
+.cta-ev .btn-oro{background:#FFD966;color:var(--night);border-color:#FFD966}
+.cta-ev .btn-claro{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.cab-cl{padding:36px 0 18px}
+.cab-cl h1{font-size:clamp(2.3rem,6vw,3.4rem)}
+.cab-cl p{color:var(--muted);max-width:62ch;margin:12px 0 0;font-size:1.05rem;line-height:1.65}
+.clases{display:grid;gap:22px;padding-bottom:56px}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--surface);border:1.5px solid #D4AE52;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(20,27,51,.08)}
+.cl-foto{background:var(--night);min-height:260px}
+.cl-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.cl-tx{padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+.cl-tx h2{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.05;margin:0}
+.cl-cuando{font-weight:700;color:var(--blue)}
+.cl-desc{color:var(--muted);white-space:pre-line;line-height:1.6;margin:0}
+.cl-mat{background:var(--blue-soft);border-radius:12px;padding:12px 14px;font-size:.93rem;white-space:pre-line}
+.cl-mat b{display:block;margin-bottom:4px}
+.cl-pie{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.cl-precio{font-family:"Cormorant",Georgia,serif;font-size:2.2rem;font-weight:600;color:var(--ink);line-height:1}
+.cl-lug{font-size:.88rem;color:var(--muted)}
+.cl-lug.pocos{color:#B03A2E;font-weight:700}
+.cl-form{display:grid;gap:10px;margin-top:6px;border-top:1px solid var(--line);padding-top:14px}
+.cl-form label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
+.cl-form input{font:inherit;font-size:16px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.cl-err{color:#B03A2E;margin:0}
+.cl-ok{background:#EAF6EE;border:1px solid #9BD1AE;border-radius:16px;padding:20px;margin:0 0 22px}
+.cl-ok h2{font-size:1.8rem;margin:0 0 6px}
+.vacio{background:var(--blue-soft);border-radius:16px;padding:24px;margin-bottom:56px}
+@media (max-width:820px){.top nav{display:none}.menu-btn{display:grid}}
+@media (max-width:760px){.cab-cl{padding:22px 0 12px}.cl{grid-template-columns:1fr}.cl-foto{min-height:0;aspect-ratio:4/3}.cl-tx{padding:20px 18px}}
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <div class="wrap top">
+    <a class="brand" href="/" id="brandName">Queen Spiritual</a>
+    <nav aria-label="Secciones">
+      <a href="/lecturas.html">Lecturas</a>
+      <a href="/clases.html" aria-current="page">Clases</a>
+      <a href="/tienda.html">Queen Shop</a>
+      <a href="/#arreglos">Arreglos y mesas</a>
+      <a href="/comunidad.html">Comunidad</a>
+    </nav>
+    <button class="menu-btn" type="button" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuM">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="menu-m" id="menuM" aria-label="Menú" hidden>
+    <a href="/">Inicio</a>
+    <a href="/lecturas.html">Lecturas de cartas</a>
+    <a href="/clases.html">Clases en vivo</a>
+    <a href="/tienda.html">Queen Shop</a>
+    <a href="/#arreglos">Arreglos y mesas</a>
+    <a href="/comunidad.html">Comunidad</a>
+    <a href="/politicas.html" class="sec">Políticas</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="cab-cl">
+    <span class="kicker">Clases en vivo</span>
+    <h1>Aprende conmigo</h1>
+    <p id="intro"></p>
+  </div>
+  <div id="ok"></div>
+  <div id="clases" class="clases"><p class="muted">Cargando clases…</p></div>
+</main>
+
+<footer><div class="wrap pie"><span id="footText"></span><nav class="pie-links" aria-label="Políticas"><a href="/politicas.html">Políticas</a><a href="/comunidad.html">Comunidad</a></nav></div></footer>
+
+<script src="/hora.js"></script>
+<script>
+const $ = q => document.querySelector(q);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const s = v => (typeof v === "string" ? v.trim() : "");
+const dinero = n => "$" + (Math.round(Number(n) * 100) / 100).toFixed(Number(n) % 1 ? 2 : 0);
+const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
+const q = new URLSearchParams(location.search), SOLO = q.get("c"), OK = q.get("ok");
+const cuando = c => window.Hora ? cap(Hora.cuando(c.fecha, c.hora)) + " (tu hora)" : `${c.fecha} ${c.hora}`;
+fetch("/api/contenido?n=negocio", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(N => { const n = s(N.nombre) || "Queen Spiritual"; $("#brandName").textContent = n; $("#footText").textContent = `© ${new Date().getFullYear()} ${n}`; }).catch(() => {});
+(() => { const btn = $("#menuBtn"), menu = $("#menuM"); btn.onclick = () => { const si = menu.hidden; menu.hidden = !si; btn.setAttribute("aria-expanded", String(si)); }; })();
+
+function tarjeta(c) {
+  const t = el("article", "cl"); t.id = "c-" + c.id;
+  const f = el("div", "cl-foto"); if (s(c.foto)) { const im = el("img"); im.src = c.foto; im.alt = c.titulo; im.loading = "lazy"; f.append(im); } else f.hidden = true;
+  const x = el("div", "cl-tx");
+  x.append(el("span", "kicker", "Clase en vivo · por videollamada"), el("h2", null, c.titulo), el("div", "cl-cuando", `📅 ${cuando(c)} · ${c.duracion} min`));
+  if (s(c.descripcion)) x.append(el("p", "cl-desc", c.descripcion));
+  if (s(c.materiales)) { const m = el("div", "cl-mat"); m.append(el("b", null, "Lo que vas a necesitar"), document.createTextNode(c.materiales)); x.append(m); }
+  const pie = el("div", "cl-pie"), lug = el("span", "cl-lug" + (c.libres <= 3 ? " pocos" : ""), c.libres > 0 ? (c.libres <= 3 ? `¡Quedan ${c.libres} lugares!` : `${c.libres} lugares disponibles`) : "Sin lugares disponibles");
+  pie.append(el("span", "cl-precio", dinero(c.precio)), lug); x.append(pie);
+  if (c.libres > 0 && c.estado !== "pasado") {
+    const fm = el("form", "cl-form"); fm.noValidate = true;
+    const campo = (lab, tipo, name, ac) => { const L = el("label"); L.append(el("span", null, lab)); const i = el("input"); i.type = tipo; i.name = name; i.autocomplete = ac; i.required = name !== "telefono"; L.append(i); return L; };
+    const err = el("p", "cl-err"); err.hidden = true;
+    const b = el("button", "btn btn-solid", `Inscribirme · ${dinero(c.precio)}`); b.type = "submit";
+    fm.append(campo("Tu nombre", "text", "nombre", "name"), campo("Tu correo (ahí te llega tu enlace)", "email", "email", "email"), campo("Tu teléfono (opcional)", "tel", "telefono", "tel"), err, b);
+    fm.onsubmit = async ev => {
+      ev.preventDefault(); err.hidden = true; b.disabled = true; b.textContent = "Un momento…";
+      try {
+        const r = await fetch("/api/clase", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ c: c.id, nombre: fm.nombre.value, email: fm.email.value, telefono: fm.telefono.value, zona: window.Hora ? Hora.zona : "" }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || "No se pudo continuar. Intenta de nuevo.");
+        location.href = d.url;
+      } catch (e2) { err.textContent = e2.message; err.hidden = false; b.disabled = false; b.textContent = `Inscribirme · ${dinero(c.precio)}`; }
+    };
+    x.append(fm);
+  }
+  t.append(f, x); return t;
+}
+
+(async () => {
+  if (OK) {
+    try {
+      const d = await fetch(`/api/clase?ok=${encodeURIComponent(OK)}`, { cache: "no-store" }).then(r => r.json());
+      if (d.listo) { const k = el("div", "cl-ok"); k.append(el("h2", null, `¡Listo, ${d.nombre}! 🌸`), el("p", null, `Ya estás inscrita en ${d.titulo}. Te mandé a ${d.email} tu enlace personal para entrar a la clase. Si no lo ves, revisa tu carpeta de promociones o spam.`)); $("#ok").append(k); }
+    } catch (e) {}
+  } else if (q.has("cancelado")) { const k = el("div", "vacio"); k.textContent = "No se completó el pago, así que no quedaste inscrita. Puedes intentarlo de nuevo cuando quieras."; $("#ok").append(k); }
+  const d = await fetch(`/api/clase${SOLO ? `?c=${encodeURIComponent(SOLO)}` : ""}`, { cache: "no-store" }).then(r => r.ok ? r.json() : { clases: [] }).catch(() => ({ clases: [] }));
+  $("#intro").textContent = s(d.intro) || "Aprende conmigo en vivo, desde tu casa. Te inscribes, pagas y te llega tu enlace personal para entrar a la clase.";
+  const box = $("#clases");
+  if (!d.clases.length) { box.replaceChildren(el("div", "vacio", SOLO ? "Esta clase ya no está disponible." : "Muy pronto anunciaré nuevas clases. ¡Síguenos en Instagram para enterarte!")); if (SOLO) { const a = el("a", null, " Ver todas las clases"); a.href = "/clases.html"; box.firstChild.append(a); } return; }
+  box.replaceChildren(...d.clases.map(tarjeta));
+})();
+</script>
+<script src="/stats.js" defer></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));</script>
+</body>
+</html>
