@@ -19,6 +19,7 @@ export async function inscritas(id) {
   const l = await Promise.all(blobs.map((b) => stC().get(b.key, { type: "json" })));
   return l.filter(Boolean).sort((a, b) => String(a.creada).localeCompare(String(b.creada)));
 }
+export const enlacePdf = (c, ins, o) => `${o}/api/clase/pdf?c=${encodeURIComponent(c.id)}&t=${encodeURIComponent(ins.token)}`;
 export const enlaceClase = (c, ins, o) => `${o}/sala.html?c=${encodeURIComponent(c.id)}&t=${encodeURIComponent(ins.token)}`;
 export const lugaresLibres = async (c) => Math.max(0, (c.cupo || 20) - (await inscritas(c.id)).length);
 
@@ -30,10 +31,11 @@ export async function correoClase(tipo, c, ins, origen) {
     `📅 <b>${esc(cuando)}</b> · dura unos ${c.duracion || 90} minutos.`,
     "Entras con el botón de abajo: es tu enlace personal, no lo compartas. La sala se abre 30 minutos antes. Funciona desde tu teléfono o tu computadora, sin instalar nada; solo permite la cámara y el micrófono.",
     ...(c.materiales && tipo !== "hora" ? [`<b>Ten listo para la clase:</b><br>${esc(c.materiales).replace(/\n/g, "<br>")}`] : []),
+    ...(c.pdf && tipo === "confirmada" ? [`📄 <b>Tu guía de la clase:</b> <a href="${esc(enlacePdf(c, ins, origen))}" style="color:#24407f;font-weight:bold">descárgala aquí</a>.`] : []),
   ];
   const html = plantilla({ negocio, titulo: titulos[tipo] || titulos.confirmada, parrafos, boton: { texto: "Entrar a la clase", url }, pie: `Guarda este correo. Si el botón no abre, copia y pega este enlace en Safari o Chrome:<br><span style="word-break:break-all">${esc(url)}</span>` });
   const asunto = tipo === "confirmada" ? `Tu inscripción: ${c.titulo} · ${pc.fecha}, ${pc.hora}` : `${tipo === "dia" ? "Mañana" : "Hoy"}: ${c.titulo} · ${pc.hora}`;
-  try { await avisosDeps.enviarCorreo({ to: ins.email, subject: asunto, text: `${c.titulo}\n${cuando}\n\nEntra a la clase con tu enlace personal: ${url}${c.materiales ? `\n\nTen listo: ${c.materiales}` : ""}`, html, nombre: negocio, replyTo: process.env.AVISOS_EMAIL || process.env.GMAIL_USER }); return true; }
+  try { await avisosDeps.enviarCorreo({ to: ins.email, subject: asunto, text: `${c.titulo}\n${cuando}\n\nEntra a la clase con tu enlace personal: ${url}${c.materiales ? `\n\nTen listo: ${c.materiales}` : ""}${c.pdf && tipo === "confirmada" ? `\n\nTu guía de la clase (PDF): ${enlacePdf(c, ins, origen)}` : ""}`, html, nombre: negocio, replyTo: process.env.AVISOS_EMAIL || process.env.GMAIL_USER }); return true; }
   catch (e) { console.error("correo clase", e.message); return false; }
 }
 

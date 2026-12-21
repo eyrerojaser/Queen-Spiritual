@@ -9,7 +9,7 @@ export default manejar(async (req) => {
   const ins = c && /^[\w-]{10,40}$/.test(t) ? await stC().get(`i/${c.id}/${t}`, { type: "json" }) : null;
   if (!c || !ins) throw new Fallo(404, "Este enlace no es válido. Revisa el correo de tu inscripción.");
   const estado = estadoClase(c);
-  const base = { nombre: ins.nombre, tema: c.titulo, fecha: c.fecha, hora: c.hora, estado, clase: true };
+  const base = { nombre: ins.nombre, tema: c.titulo, fecha: c.fecha, hora: c.hora, estado, clase: true, pdf: c.pdf ? `/api/clase/pdf?c=${encodeURIComponent(c.id)}&t=${encodeURIComponent(t)}` : "" };
   if (!u.searchParams.get("entrar")) return json(base);
   if (estado === "proximo") throw new Fallo(409, `La sala se abre 30 minutos antes de la clase (${cuandoCliente(c.fecha, c.hora, ins.zona)}).`);
   if (estado === "pasado") throw new Fallo(410, "Esta clase ya terminó. ¡Gracias por acompañarme! 🌸");

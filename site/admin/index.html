@@ -1615,9 +1615,10 @@ const clases = () => vistaLista({
     { k: "cupo", t: "num", label: "Lugares disponibles", hint: "Máximo 50 personas." },
     { k: "descripcion", t: "area", label: "Qué van a aprender", rows: 5 },
     { k: "materiales", t: "area", label: "Lo que deben tener listo (opcional)", rows: 4, ph: "Flores, oasis, cinta…", hint: "Sale en la página y en el correo de inscripción." },
+    { k: "pdf", t: "pdf", label: "Guía en PDF para las inscritas (opcional)", hint: "Proveedores, tips, paso a paso… Les llega en el correo de inscripción y la pueden bajar desde su sala. Solo las inscritas la pueden abrir." },
     { k: "visible", t: "bool", label: "Mostrar en la página" },
   ],
-  resumen: c => ({ titulo: c.titulo, foto: c.foto, sub: [c.fecha ? `${fechaBonita(c.fecha)}, ${horaBonita(c.hora || "19:00")}` : "", dinero(c.precio), `${c.cupo} lugares`].filter(Boolean).join(" · ") }),
+  resumen: c => ({ titulo: c.titulo, foto: c.foto, pills: c.pdf ? [["📄 Con guía PDF", ""]] : [], sub: [c.fecha ? `${fechaBonita(c.fecha)}, ${horaBonita(c.hora || "19:00")}` : "", dinero(c.precio), `${c.cupo} lugares`].filter(Boolean).join(" · ") }),
   acciones: c => c.id ? [
     h("button", { class: "btn btn-solid btn-sm", type: "button", style: "white-space:nowrap", onclick: () => { location.hash = `#/clase/${encodeURIComponent(c.id)}`; } }, "👥 Inscritas"),
     h("button", { class: "btn btn-line btn-sm", type: "button", style: "white-space:nowrap", onclick: () => copiarTexto(enlaceInscripcion(c), "Enlace copiado ✓ Mándalo a quien te pregunte") }, "🔗 Copiar enlace"),

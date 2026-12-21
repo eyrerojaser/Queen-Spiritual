@@ -16,7 +16,8 @@ const DIAS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "do
 
 // Clases en vivo: cada una con su id fijo (sale del título y la fecha la primera vez que se guarda).
 const idClase = (c) => { const s = String(c.id || "").replace(/[^a-z0-9-]/g, "").slice(0, 60); return s || `${String(c.titulo || "clase").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40)}-${String(c.fecha || "").replace(/-/g, "")}`.replace(/-$/, ""); };
-const clase = obj({ id: str(60), titulo: str(140), descripcion: str(2000), materiales: str(1500), foto: foto(), fecha: fecha(), hora: hora("19:00"), duracion: int(15, 300, 90), precio: num(1, 100000, 100), cupo: int(1, 50, 20), visible: bool(true) });
+const clase = obj({ id: str(60), titulo: str(140), descripcion: str(2000), materiales: str(1500), foto: foto(), fecha: fecha(), hora: hora("19:00"), duracion: int(15, 300, 90), precio: num(1, 100000, 100), cupo: int(1, 50, 20), visible: bool(true),
+  pdf: (v) => { const s = str(200)(v); return /^pdf\/[0-9a-f-]{36}$/.test(s) ? s : ""; }, archivoNombre: str(120) });
 export const ESQUEMAS = {
   clases: obj({ intro: str(800), lista: (v) => lista(clase, 100, (c) => c.titulo && c.fecha)(v).map((c) => ({ ...c, id: idClase(c) })) }),
   negocio: obj({
